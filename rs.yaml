@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: apache
+spec: 
+  replicas: 3 
+  selector:
+    matchLabels:
+      app: apache2
+    matchExpressions:
+    - key: environment
+      operator: In
+      values: 
+      - dev
+     # { key: app, operator: In, values: [apache2, frontend] }
+     # { key: environment, operator: NotIn, values: [production] }
+  template:
+    metadata:
+      labels:
+        app: apache2
+        environment: dev
+    spec: 
+      containers:
+      - name: apacheimage
+        image: ubuntu/apache2
+        ports:
+        - containerPort: 80

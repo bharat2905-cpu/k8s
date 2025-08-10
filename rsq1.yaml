@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: img 
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      names: imgcon
+    #  names: colcon
+    matchExpressions:
+    - key: environment
+      operator: In
+      values:
+      - dev
+  template:
+    metadata:
+      name: imgcon 
+      labels:
+       names: imgcon
+       environment: dev
+    spec: 
+      containers:
+      - name: im
+        image: nginx
+        ports:
+        - containerPort: 80

@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: maven
+  namespace: myspace
+spec:
+  replicas: 3
+  selector: 
+    matchLabels:
+      app: maven
+  template:
+    metadata: 
+      labels:
+        app: maven
+    spec:
+      containers:
+      - name: mavenapp
+        image: dockerhandson/maven-web-application:1
+        ports: 
+        - containerPort: 80
+  #metrics:
+  #- type: Resource
+   # resource:
+    #  name: cpu
+     # targetAverageUtilization: 80

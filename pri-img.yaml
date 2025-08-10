@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: private-imgs
+spec:
+  replicas: 2
+  selector: 
+    matchLabels: 
+      color: yoo
+  template:
+    metadata: 
+      labels: 
+        color: yoo
+    spec:
+      containers:
+      - name: mycon
+        image: bharat2002/my-pri-img
+        ports:
+        - containerPort: 8080
+      imagePullSecrets:
+      - name: mysec
+        
+       # imagePullPolicy: Always
+       # imagePullSecrets:
+       # - name: mysec

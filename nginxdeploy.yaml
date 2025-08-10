@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    color: yello
+  name: httpdimage
+spec:
+  replicas: 5
+  selector: 
+    matchLabels:
+      color: yello
+
+  template:
+    metadata:
+      labels: 
+        color: yello
+    spec:
+      containers:
+      - name: httpdimage
+        image: httpd
+        ports:
+        - containerPort: 80

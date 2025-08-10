@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod 
+metadata:
+  name: podvol
+  labels:
+    name: volume
+spec:
+  containers:
+  - name: nginximage
+    image: nginx
+    ports:
+      - containerPort: 80
+    volumeMounts:
+      - mountPath: /var/www/html/
+        name: mypvcvol
+  volumes:
+    - name: mypvcvol
+      persistentVolumeClaim:
+        claimName: mypvc
